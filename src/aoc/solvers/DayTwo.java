@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 public class DayTwo {
-    static String filePath = "C:\\Users\\ccu395\\IdeaProjects\\HelloWorld\\src\\aoc\\solvers\\day_two_input.txt";
+    static String filePath = "/home/oskar/Projects/java/advent-of-code-java-2025/src/aoc/solvers/day_two_input.txt";
     static ArrayList<String> puzzleInput = InputReader.InputReader(filePath, ",");
     static Iterator<String> puzzleIterator = puzzleInput.iterator();
 
@@ -30,7 +30,7 @@ public class DayTwo {
         output[1] = Long.parseLong(output_string[1]);
         return output;
     }
-    static private Integer digitCounter(Long number) {
+    static private int digitCounter(Long number) {
         LinkedList<Long> stack = new LinkedList<Long>();
         ArrayList<Long> output = new ArrayList<Long>();
         while (number > 0) {
@@ -42,37 +42,38 @@ public class DayTwo {
         }
         return output.size();
     }
-    static private ArrayList<String> listifyNumber(Long number) {
-        ArrayList<String> output = new ArrayList<String>();
-        Integer numberLength = digitCounter(number);
-
+    static private double calculateMask(int l, int p) {
+        double output = 0;
+        double exponent = 0.0;
+        for (int n = 1; n <= l/p; n++) {
+            exponent = l-n*p;
+            output += Math.pow(10, exponent);
+        }
         return output;
     }
     static private boolean patternFinder(Long number) {
-        Integer numberLength = digitCounter(number);
-        Integer longestPossiblePattern = ( numberLength % 2 == 0 ? numberLength/2 : numberLength);
-        if (longestPossiblePattern == numberLength) {
-            // odd length patterns
-            int i = longestPossiblePattern;
-            while (i > 0) {
-                i -= 2;
-            }
+        int numberLength = digitCounter(number);
+        int patternLength = 0;
+        int patternMask = 0;
+        int i = 0;
+        if (numberLength % 2 == 0) {
+            i = 2;
         } else {
-            // even length patterns
-            int i = longestPossiblePattern;
-
-            while (i > 1) {
-                // Look up exponent series:
-                // test pattern length: p
-                // number of digits in test ID: l
-                // for digits with l: even, l/p is also necessarily even;
-                // we dont need to see if a number with 10 digits have
-                // repeating patters with length 3
-                // Sum from n=1->(l/p) 10^(l-p*n)
-
-                i = longestPossiblePattern / 2;
-            }
+            i = 3;
         }
+        while (i <= numberLength) {
+            patternLength = numberLength / i;
+            if ( patternLength > 0 ) {
+                if (numberLength % patternLength == 0) {
+                    patternMask = (int) calculateMask(numberLength, patternLength);
+                    if (number % patternMask == 0) {
+                        return true;
+                    }
+                }
+            }
+            i += 1;
+        }
+
         return false;
     }
     static private void problemOne() {
@@ -80,7 +81,7 @@ public class DayTwo {
         while (puzzleIterator.hasNext()) {
             String line = puzzleIterator.next();
             Long[] span = extractSpan(line);
-            Integer numberLength = 0;
+            int numberLength = 0;
             for (Long l=span[0]; l<=span[1]; l++) {
                 numberLength = digitCounter(l);
                 if (numberLength%2 == 0) {
@@ -97,9 +98,10 @@ public class DayTwo {
         while (puzzleIterator.hasNext()) {
             String line = puzzleIterator.next();
             Long[] span = extractSpan(line);
-            Integer numberLength = 0;
             for (Long l=span[0]; l<=span[1]; l++) {
-                if ( patternFinder(l) ) { answer += l; }
+                if ( patternFinder(l) ) {
+                    answer += l;
+                }
             }
         }
         System.out.println("Answer problem 2: " + answer);
