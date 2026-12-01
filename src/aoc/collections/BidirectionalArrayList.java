@@ -7,6 +7,8 @@ import java.util.ArrayList;
  */
 public class BidirectionalArrayList<E> extends ArrayList<E> {
 
+    private static final long serialVersionUID = 1L;
+
     /**
      * Factory method to instantiate the custom iterator.
      *

@@ -5,14 +5,14 @@ import aoc.io.InputReader;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class DayOne {
+public final class DayOne {
     static String filePath = "C:\\Users\\ccu395\\IdeaProjects\\HelloWorld\\src\\aoc\\solvers\\day_one_input.txt";
     static BidirectionalArrayList<Integer> numbers = new BidirectionalArrayList<>();
     static BidirectionalIterator<Integer> iterator = numbers.bidirectionalIterator();
     static ArrayList<String> puzzleInput = InputReader.InputReader(filePath);
     static Iterator<String> puzzleIterator = puzzleInput.iterator();
 
-    static public void DayOne() {
+    static public void Solve() {
         setup();
         problemOne();
         setup();

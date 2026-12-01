@@ -8,21 +8,18 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-public class DayTwo {
+public final class DayTwo {
     static String filePath = "/home/oskar/Projects/java/advent-of-code-java-2025/src/aoc/solvers/day_two_input.txt";
     static ArrayList<String> puzzleInput = InputReader.InputReader(filePath, ",");
     static Iterator<String> puzzleIterator = puzzleInput.iterator();
 
 
-    static public void DayTwo() {
-        // setup();
+    static public void Solve() {
         problemOne();
         puzzleIterator = puzzleInput.iterator();
         problemTwo();
     }
-    static private void setup() throws ExecutionControl.NotImplementedException {
-        throw new ExecutionControl.NotImplementedException("Setup method not yet implemented");
-    }
+
     static private Long[] extractSpan(String line) {
         Long[] output = new Long[2];
         String[] output_string = line.split("-");
