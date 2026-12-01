@@ -15,7 +15,7 @@ public final class DayThree {
     static public void Solve() {
         problemOne();
         puzzleIterator = puzzleInput.iterator();
-        // problemTwo();
+        problemTwo();
     }
     static private ArrayList<Integer> toList(Integer input) {
         return new ArrayList<>(ToList.toIntegerList(input));
@@ -52,5 +52,33 @@ public final class DayThree {
         }
         print("Answer problem 1: " + answer);
     }
-    static private void problemTwo() {}
+    /**
+     * Picks `count` digits, keeping their original order, so that together
+     * they form the largest possible number.
+     *
+     * Greedy: for each position, take the largest digit that still leaves
+     * enough digits after it to fill the remaining positions.
+     */
+    static private long largestNumber(java.util.List<Integer> digits, int count) {
+        long result = 0L;
+        int start = 0;
+        for (int picked = 0; picked < count; picked++) {
+            int remainingAfterThis = count - picked - 1;
+            // Stop the search early enough that `remainingAfterThis` digits remain.
+            int end = digits.size() - remainingAfterThis;
+            int best = indexOfMax(digits, start, end);
+            result = result * 10 + digits.get(best);
+            start = best + 1;
+        }
+        return result;
+    }
+
+    static private void problemTwo() {
+        long answer = 0L;
+        while (puzzleIterator.hasNext()) {
+            java.util.List<Integer> digits = ToList.toIntegerList(puzzleIterator.next());
+            answer += largestNumber(digits, 12);
+        }
+        print("Answer problem 2: " + answer);
+    }
 }
