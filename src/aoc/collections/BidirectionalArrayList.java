@@ -10,13 +10,23 @@ public class BidirectionalArrayList<E> extends ArrayList<E> {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Factory method to instantiate the custom iterator.
+     * Factory method to instantiate the custom iterator, starting at index 0.
      *
      * @return A new instance of a bidirectional iterator bound to this list.
      */
     public BidirectionalIterator<E> bidirectionalIterator() {
-        int i = this.size() / 2;
-        return new CustomBiDirIterator(i);
+        return bidirectionalIterator(0);
+    }
+
+    /**
+     * Factory method to instantiate the custom iterator at a given index.
+     * The first call to next() or previous() moves away from this index.
+     *
+     * @param startIndex the index the iterator starts on
+     * @return A new instance of a bidirectional iterator bound to this list.
+     */
+    public BidirectionalIterator<E> bidirectionalIterator(int startIndex) {
+        return new CustomBiDirIterator(startIndex);
     }
 
     /**

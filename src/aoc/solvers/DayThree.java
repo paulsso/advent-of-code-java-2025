@@ -3,31 +3,26 @@ package aoc.solvers;
 import aoc.collections.ToList;
 import aoc.io.InputReader;
 
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.List;
 
 public final class DayThree {
-    static String filePath = "/home/oskar/Projects/java/advent-of-code-java-2025/src/aoc/solvers/real_input_do_not_commit/day3.txt";
-    static ArrayList<String> puzzleInput = InputReader.InputReader(filePath, "\\n");
-    static Iterator<String> puzzleIterator = puzzleInput.iterator();
+    static final String FILE_PATH = "src/aoc/solvers/real_input_do_not_commit/day3.txt";
 
+    private DayThree() {
+    }
 
-    static public void Solve() {
-        problemOne();
-        puzzleIterator = puzzleInput.iterator();
-        problemTwo();
+    public static void solve() {
+        List<String> lines = InputReader.readLines(FILE_PATH);
+        System.out.println("Day 3, part 1: " + partOne(lines));
+        System.out.println("Day 3, part 2: " + partTwo(lines));
     }
-    static private ArrayList<Integer> toList(Integer input) {
-        return new ArrayList<>(ToList.toIntegerList(input));
-    }
-    static private void print(String str) { System.out.println(str); }
 
     /**
      * Returns the index of the largest digit in digits[from, to).
      * On ties the first (leftmost) index wins, which leaves the most
      * digits to the right for the next pick.
      */
-    static private int indexOfMax(java.util.List<Integer> digits, int from, int to) {
+    private static int indexOfMax(List<Integer> digits, int from, int to) {
         int best = from;
         for (int i = from + 1; i < to; i++) {
             if (digits.get(i) > digits.get(best)) {
@@ -37,21 +32,6 @@ public final class DayThree {
         return best;
     }
 
-    static private void problemOne() {
-        long answer = 0L;
-        while (puzzleIterator.hasNext()) {
-            // The lines are too long to fit in an int, so use the String overload.
-            java.util.List<Integer> digits = ToList.toIntegerList(puzzleIterator.next());
-
-            // The tens digit can't be the last digit: something has to come after it.
-            int first = indexOfMax(digits, 0, digits.size() - 1);
-            // The ones digit is the largest digit to the right of the tens digit.
-            int second = indexOfMax(digits, first + 1, digits.size());
-
-            answer += digits.get(first) * 10 + digits.get(second);
-        }
-        print("Answer problem 1: " + answer);
-    }
     /**
      * Picks `count` digits, keeping their original order, so that together
      * they form the largest possible number.
@@ -59,7 +39,7 @@ public final class DayThree {
      * Greedy: for each position, take the largest digit that still leaves
      * enough digits after it to fill the remaining positions.
      */
-    static private long largestNumber(java.util.List<Integer> digits, int count) {
+    private static long largestNumber(List<Integer> digits, int count) {
         long result = 0L;
         int start = 0;
         for (int picked = 0; picked < count; picked++) {
@@ -73,12 +53,20 @@ public final class DayThree {
         return result;
     }
 
-    static private void problemTwo() {
+    private static long sumOfLargest(List<String> lines, int count) {
         long answer = 0L;
-        while (puzzleIterator.hasNext()) {
-            java.util.List<Integer> digits = ToList.toIntegerList(puzzleIterator.next());
-            answer += largestNumber(digits, 12);
+        for (String line : lines) {
+            // The lines are too long to fit in an int, so use the String overload.
+            answer += largestNumber(ToList.toIntegerList(line), count);
         }
-        print("Answer problem 2: " + answer);
+        return answer;
+    }
+
+    static long partOne(List<String> lines) {
+        return sumOfLargest(lines, 2);
+    }
+
+    static long partTwo(List<String> lines) {
+        return sumOfLargest(lines, 12);
     }
 }

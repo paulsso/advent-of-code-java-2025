@@ -9,35 +9,14 @@
 	[
 		{
 			"file": "src/aoc/Main.java",
-			"file_size": 199,
-			"file_write_time": 134405186886508771,
+			"file_size": 203,
+			"file_write_time": 134405997312923166,
 			"settings":
 			{
-				"buffer_size": 199,
+				"buffer_size": 203,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
-			},
-			"undo_stack":
-			[
-				[
-					19,
-					1,
-					"insert",
-					{
-						"characters": "bb"
-					},
-					"AgAAAMcAAAAAAAAAyAAAAAAAAAAAAAAAyAAAAAAAAADJAAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAxwAAAAAAAADHAAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					20,
-					2,
-					"left_delete",
-					null,
-					"AgAAAMgAAAAAAAAAyAAAAAAAAAABAAAAYscAAAAAAAAAxwAAAAAAAAABAAAAYg",
-					"AQAAAAAAAAABAAAAyQAAAAAAAADJAAAAAAAAAAAAAAAAAPC/"
-				]
-			]
+			}
 		}
 	],
 	"build_system": "",
@@ -125,15 +104,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 199,
+						"buffer_size": 203,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								199,
-								199
+								0,
+								0
 							]
 						],
 						"settings":
